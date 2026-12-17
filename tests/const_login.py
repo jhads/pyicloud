@@ -23,6 +23,7 @@ AUTH_OK: dict[str, Any] = {
     "b": "U29tZUJ5dGVz",
     "c": "TestC",
     "iteration": 1000,
+    "protocol": "s2k",
     "dsInfo": {"hsaVersion": 1},
     "hsaChallengeRequired": False,
     "webservices": "TestWebservices",

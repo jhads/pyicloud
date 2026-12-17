@@ -155,6 +155,9 @@ class PyiCloudSessionMock(base.PyiCloudSession):
 
     def _handle_auth_endpoint(self, url, method, data) -> Optional[ResponseMock]:
         """Handle auth endpoint requests."""
+        if "authorize/signin" in url and method == "GET":
+            return ResponseMock("", headers={"scnt": "scnt_value"})
+
         if "signin" in url and method == "POST":
             return self._handle_signin(data)
 
