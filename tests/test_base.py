@@ -60,6 +60,7 @@ def test_authenticate_with_force_refresh(pyicloud_service: PyiCloudService) -> N
 def test_authenticate_with_missing_token(pyicloud_service: PyiCloudService) -> None:
     """Test the authenticate method with missing session_token."""
     with (
+        patch("pyicloud.base.PyiCloudSession.get") as mock_get_response,
         patch("pyicloud.base.PyiCloudSession.post") as mock_post_response,
         patch.object(
             pyicloud_service,
@@ -73,6 +74,7 @@ def test_authenticate_with_missing_token(pyicloud_service: PyiCloudService) -> N
                 "b": "U29tZUJ5dGVz",
                 "c": "TestC",
                 "iteration": 1000,
+                "protocol": "s2k",
                 "dsInfo": {"hsaVersion": 1},
                 "hsaChallengeRequired": False,
                 "webservices": "TestWebservices",
@@ -83,6 +85,7 @@ def test_authenticate_with_missing_token(pyicloud_service: PyiCloudService) -> N
         pyicloud_service.session._data = {}
         pyicloud_service.params = {}
         pyicloud_service.authenticate()
+        assert mock_get_response.call_count == 1
         assert mock_post_response.call_count == 2
         assert mock_authenticate_with_token.call_count == 2
 
